@@ -26,7 +26,7 @@ class UsageService:
             if not me.get("id"):
                 return UsageSnapshot(
                     email=self._email,
-                    status_line="Session expired — log in to Cursor again.",
+                    status_line="Session expired — log in to Grok Build again.",
                 )
             payload = client.fetch_limits()
             if not payload:
@@ -38,7 +38,7 @@ class UsageService:
         except CursorAPIError as exc:
             msg = "HTTP %s error while fetching usage." % exc.status
             if exc.status in (401, 403):
-                msg = "Session expired — open Cursor and log in again."
+                msg = "Session expired — open Grok Build and log in again."
             return UsageSnapshot(email=self._email, status_line=msg)
         except OSError as exc:
             return UsageSnapshot(

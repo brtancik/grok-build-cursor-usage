@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# Resolve symlinks so this works when linked from ~/.local/bin.
+# Without this, "$0" is the symlink path and ROOT points to the wrong tree.
+SELF="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+
 export PYTHONPATH="${ROOT}${PYTHONPATH:+:$PYTHONPATH}"
 exec /usr/bin/python3 -m gnome_cursor_usage "$@"

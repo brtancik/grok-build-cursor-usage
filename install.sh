@@ -62,8 +62,8 @@ mkdir -p "$AUTOSTART_DIR" "$CACHE_DIR"
 cat > "$AUTOSTART_DIR/gnome-cursor-usage-daemon.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=GNOME Cursor Usage Daemon
-Comment=Refreshes Cursor usage cache for the GNOME panel extension
+Name=GNOME Grok Build Usage Daemon
+Comment=Refreshes the Grok Build usage cache for the GNOME panel extension
 Exec=$BIN --daemon --interval $REFRESH_INTERVAL_SEC
 Terminal=false
 Hidden=false
@@ -81,8 +81,10 @@ for pat in "${LEGACY_DAEMON_PATTERNS[@]}" "$DAEMON_MATCH"; do
   fi
 done
 sleep 1
-nohup "$BIN" --daemon --interval "$REFRESH_INTERVAL_SEC" \
-  >>"$DAEMON_LOG" 2>&1 &
+# setsid + nohup: o daemon precisa sobreviver ao fim do shell que o iniciou.
+# Sem setsid ele morre junto quando o terminal/processo pai encerra.
+setsid nohup "$BIN" --daemon --interval "$REFRESH_INTERVAL_SEC" \
+  >>"$DAEMON_LOG" 2>&1 < /dev/null &
 sleep 0.5
 if pgrep -f "gnome_cursor_usage --daemon" >/dev/null; then
   echo "    daemon running (log: $DAEMON_LOG)"
@@ -104,5 +106,5 @@ fi
 
 echo ""
 echo "Done."
-echo "  • Extension: Cursor Usage ($UUID)"
+echo "  • Extension: Grok Build ($UUID)"
 echo "  • Test: $ROOT/bin/gnome-cursor-usage --fetch"

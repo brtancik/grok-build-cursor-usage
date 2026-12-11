@@ -236,7 +236,7 @@ export default class CursorUsageExtension extends Extension {
         this._menuLines = [];
         this._dashboardUrl = 'https://cursor.com/dashboard/usage';
 
-        this._indicator = new PanelMenu.Button(0.0, 'Cursor usage', false);
+        this._indicator = new PanelMenu.Button(0.0, 'Grok Build', false);
         this._indicator.y_align = Clutter.ActorAlign.CENTER;
         this._indicator.y_expand = true;
         this._indicator.x_expand = false;
@@ -274,7 +274,7 @@ export default class CursorUsageExtension extends Extension {
         }
 
         this._titleLabel = new St.Label({
-            text: 'Cursor Usage',
+            text: 'Grok Build',
             y_align: Clutter.ActorAlign.CENTER,
             style: 'font-size: 10px; font-weight: 500; color: #c8c8c8;',
         });

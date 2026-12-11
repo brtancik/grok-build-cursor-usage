@@ -104,7 +104,7 @@ class UsageSnapshot:
         if self.headline_percent_used is not None:
             left = max(0.0, 100.0 - self.headline_percent_used)
             return "%.0f%% remaining" % left
-        return "Cursor usage"
+        return "Grok Build"
 
     def menu_lines(self) -> list[str]:
         lines = []
